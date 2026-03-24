@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 - 你想App</title>
+    <link rel="icon" href="icon_192x192.png" type="image/png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+        
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 22px;
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        
+        .update-date {
+            display: inline-block;
+            background: #f8f9fa;
+            color: #666;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+        }
+        
+        .faq-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            padding: 10px 20px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .category-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .faq-section {
+            display: none;
+        }
+        
+        .faq-section.active {
+            display: block;
+        }
+        
+        .faq-item {
+            margin-bottom: 25px;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background: #f8f9fa;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            user-select: none;
+        }
+        
+        .faq-question::after {
+            content: '＋';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-question::after {
+            content: '－';
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .highlight-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .highlight-box h3 {
+            color: #1565c0;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .quick-tips {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .quick-tips h3 {
+            color: #2e7d32;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .contact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .contact-email {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .faq-search {
+            margin-bottom: 30px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eaeaea;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .faq-categories {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="app_icon.png" alt="你想App图标" class="app-icon">
+            <h1>常见问题</h1>
+            <div class="subtitle">你想App - 匿名建议平台</div>
+            <div class="update-date">最后更新: 2026年3月24日</div>
+        </div>
+        
+        <a href="index.html" class="back-link">← 返回技术支持主页</a>
+        
+        <div class="highlight-box">
+            <h3>快速导航</h3>
+            <p>请选择您感兴趣的问题类别，或使用搜索功能查找特定问题。</p>
+        </div>
+        
+        <div class="faq-search">
+            <input type="text" class="search-input" placeholder="搜索问题... (例如：如何设置昵称？)" id="faqSearch">
+        </div>
+        
+        <div class="faq-categories">
+            <button class="category-btn active" data-category="getting-started">入门指南</button>
+            <button class="category-btn" data-category="nickname">昵称设置</button>
+            <button class="category-btn" data-category="suggestions">建议发布</button>
+            <button class="category-btn" data-category="interaction">互动功能</button>
+            <button class="category-btn" data-category="privacy">隐私安全</button>
+            <button class="category-btn" data-category="troubleshooting">故障排除</button>
+        </div>
+        
+        <!-- 入门指南 -->
+        <div class="faq-section active" id="getting-started">
+            <h2>入门指南</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">什么是"你想App"？</div>
+                <div class="faq-answer">
+                    <p>"你想"是一个匿名建议平台，旨在为用户提供一个安全、匿名的表达空间。您可以设置一个一次性匿名昵称，发布想法和建议，与其他用户互动，而不需要担心身份暴露。</p>
+                    <p>我们的核心理念是：让每个人的想法都被看见，无论你是谁。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我需要注册账号吗？</div>
+                <div class="faq-answer">
+                    <p>不需要！这是我们最大的特色之一。您无需注册任何账号，只需要在首次使用时设置一个匿名昵称即可开始使用。</p>
+                    <p>您的身份通过设备唯一标识符（UUID）进行匿名化处理，确保真实身份得到保护。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">应用的主要功能有哪些？</div>
+                <div class="faq-answer">
+                    <ul>
+                        <li><strong>匿名建议发布</strong>: 随时分享您的想法和建议</li>
+                        <li><strong>昵称设置</strong>: 设置一个一次性匿名昵称</li>
+                        <li><strong>点赞功能</strong>: 对有价值的内容表示支持</li>
+                        <li><strong>举报机制</strong>: 维护社区内容健康</li>
+                        <li><strong>搜索与筛选</strong>: 快速找到您关心的话题</li>
+                        <li><strong>暗黑模式</strong>: 支持夜间使用</li>
+                        <li><strong>分享功能</strong>: 将精彩建议分享给他人</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 昵称设置 -->
+        <div class="faq-section" id="nickname">
+            <h2>昵称设置</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何设置昵称？</div>
+                <div class="faq-answer">
+                    <p>首次启动应用时，系统会引导您设置昵称。如果您错过了首次设置，可以通过以下步骤设置：</p>
+                    <ol>
+                        <li>点击主界面右上角的"设置"按钮</li>
+                        <li>选择"修改昵称"选项</li>
+                        <li>输入您想要的昵称（2-20个字符）</li>
+                        <li>点击"确认"完成设置</li>
+                    </ol>
+                    <p><strong>重要提醒</strong>: 昵称一旦设置就不可更改，请谨慎选择。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">为什么昵称只能设置一次？</div>
+                <div class="faq-answer">
+                    <p>这是我们为了保护用户匿名性而采取的设计决策：</p>
+                    <ul>
+                        <li><strong>身份一致性</strong>: 确保每个昵称对应一个真实用户，避免恶意用户频繁更换昵称扰乱社区秩序</li>
+                        <li><strong>责任归属</strong>: 让用户在发言时更加负责任，思考清楚再表达</li>
+                        <li><strong>社区信任</strong>: 建立稳定的用户身份，促进社区成员间的了解和信任</li>
+                        <li><strong>防止滥用</strong>: 避免恶意用户通过频繁更换昵称进行骚扰或逃避责任</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我可以使用特殊字符作为昵称吗？</div>
+                <div class="faq-answer">
+                    <p>昵称可以包含以下字符：</p>
+                    <ul>
+                        <li>中英文字符（支持简体中文、繁体中文、英文）</li>
+                        <li>数字 0-9</li>
+                        <li>部分特殊字符：空格、下划线(_)、连字符(-)、点号(.)</li>
+                        <li>表情符号（部分支持）</li>
+                    </ul>
+                    <p><strong>不允许使用</strong>的字符包括：HTML标签、脚本代码、非法字符、攻击性词语等。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">如果我忘记了我的昵称怎么办？</div>
+                <div class="faq-answer">
+                    <p>很遗憾，一旦设置昵称，应用不会保存昵称副本或提供找回功能。这是匿名设计的一部分：</p>
+                    <ul>
+                        <li><strong>无法找回</strong>: 为了彻底保护用户隐私，我们没有存储昵称与用户的映射关系</li>
+                        <li><strong>重新开始</strong>: 如果您忘记了昵称，可以清除应用数据重新开始</li>
+                        <li><strong>建议</strong>: 如果您担心忘记昵称，可以选择一个容易记住的名称</li>
+                    </ul>
+                    <p>您可以通过应用内的"清除所有数据"功能重新开始，但这会删除所有与您设备相关的数据。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 建议发布 -->
+        <div class="faq-section" id="suggestions">
+            <h2>建议发布</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何发布新的建议？</div>
+                <div class="faq-answer">
+                    <p>发布建议非常简单：</p>
+                    <ol>
+                        <li>点击主界面底部的"+"按钮</li>
+                        <li>在文本框中输入您的建议内容（最少10个字符，最多500个字符）</li>
+                        <li>确认内容无误后，点击"发布"按钮</li>
+                        <li>您的建议将立即显示在建议列表中</li>
+                    </ol>
+                    <p><strong>温馨提示</strong>: 建议内容不能包含联系方式、广告信息或不当内容。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我发布的内容会被审核吗？</div>
+                <div class="faq-answer">
+                    <p>我们采用社区自治与举报机制相结合的方式：</p>
+                    <ul>
+                        <li><strong>实时发布</strong>: 您的建议会立即发布，无需等待人工审核</li>
+                        <li><strong>举报机制</strong>: 如果其他用户认为您的建议违反社区准则，可以进行举报</li>
+                        <li><strong>自动处理</strong>: 当建议被举报一定次数后，系统会自动隐藏该内容</li>
+                        <li><strong>人工复核</strong>: 对于争议较大的内容，我们可能会进行人工复核</li>
+                    </ul>
+                    <p>我们相信大多数用户都会自觉遵守社区规范，共同维护良好的讨论环境。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我可以编辑或删除已发布的建议吗？</div>
+                <div class="faq-answer">
+                    <p><strong>编辑功能</strong>: 目前不支持编辑已发布的建议。请在发布前仔细检查内容。</p>
+                    <p><strong>删除功能</strong>: 您无法直接删除已发布的建议，这是为了保持社区讨论的连续性。但如果您的建议被多次举报，系统可能会自动隐藏。</p>
+                    <p><strong>重新发布</strong>: 如果您对已发布的内容不满意，可以重新发布一条修正后的建议。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我可以搜索特定的建议吗？</div>
+                <div class="faq-answer">
+                    <p>是的！我们提供强大的搜索和筛选功能：</p>
+                    <ul>
+                        <li><strong>关键词搜索</strong>: 在搜索框中输入关键词，查找相关内容</li>
+                        <li><strong>日期筛选</strong>: 可以按日、周、月筛选建议</li>
+                        <li><strong>排序方式</strong>: 支持按最新、最热（点赞数）、最早排序</li>
+                        <li><strong>我的建议</strong>: 查看您自己发布的所有建议</li>
+                    </ul>
+                    <p>这些功能帮助您快速找到感兴趣的话题和讨论。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 互动功能 -->
+        <div class="faq-section" id="interaction">
+            <h2>互动功能</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">如何对建议进行点赞？</div>
+                <div class="faq-answer">
+                    <p>点赞操作非常简单：</p>
+                    <ol>
+                        <li>在建议列表中，找到您想要支持的建议</li>
+                        <li>点击建议右下角的"大拇指"图标</li>
+                        <li>图标会变为蓝色，表示您已点赞成功</li>
+                        <li>如果您想取消点赞，再次点击蓝色的大拇指图标即可</li>
+                    </ol>
+                    <p><strong>温馨提示</strong>: 您只能对每条建议点赞一次。点赞是表达支持的重要方式，请合理使用。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">什么是举报功能？如何使用？</div>
+                <div class="faq-answer">
+                    <p>举报功能是社区自我管理的重要工具：</p>
+                    <ul>
+                        <li><strong>使用场景</strong>: 当您发现某条建议包含不当内容时</li>
+                        <li><strong>操作方式</strong>: 点击建议右下角的"感叹号"图标，选择举报理由</li>
+                        <li><strong>处理机制</strong>: 当建议被举报一定次数后，系统会自动隐藏</li>
+                        <li><strong>举报准则</strong>: 请基于客观事实举报，不要滥用此功能</li>
+                    </ul>
+                    <p>举报功能帮助我们维护社区的健康发展，确保所有用户都能在安全、尊重的环境中表达自己的想法。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我可以回复其他用户的建议吗？</div>
+                <div class="faq-answer">
+                    <p>目前我们采用简洁的设计理念，暂不支持直接回复功能：</p>
+                    <ul>
+                        <li><strong>主要互动方式</strong>: 通过点赞表达支持，通过举报维护社区</li>
+                        <li><strong>表达观点</strong>: 如果您想对其他建议表达看法，可以发布一条相关的建议</li>
+                        <li><strong>设计考量</strong>: 避免复杂的讨论可能引发的争议和冲突</li>
+                        <li><strong>未来计划</strong>: 我们正在研究更加和谐的互动方式</li>
+                    </ul>
+                    <p>我们认为，简洁的互动方式有助于保持社区的专注和高效。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 隐私安全 -->
+        <div class="faq-section" id="privacy">
+            <h2>隐私安全</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">我的个人信息安全吗？</div>
+                <div class="faq-answer">
+                    <p>是的！我们非常重视用户的隐私安全：</p>
+                    <ul>
+                        <li><strong>匿名设计</strong>: 无需注册，无需提供真实身份信息</li>
+                        <li><strong>最小化收集</strong>: 只收集必要的设备信息用于应用正常运行</li>
+                        <li><strong>数据加密</strong>: 所有数据传输都使用HTTPS加密</li>
+                        <li><strong>数据匿名化</strong>: 用户数据在存储和传输前都经过匿名化处理</li>
+                        <li><strong>无追踪</strong>: 不包含任何第三方追踪、分析或广告SDK</li>
+                    </ul>
+                    <p>详细内容请查阅我们的<a href="privacy.html">隐私政策</a>。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">你们会收集我的位置信息吗？</div>
+                <div class="faq-answer">
+                    <p><strong>不会</strong>，除非您明确授权。本应用不要求也不收集您的地理位置信息。</p>
+                    <p>我们的核心理念是保护用户的匿名性和隐私权。您在使用应用时，完全不需要担心位置信息被收集或追踪。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我可以完全删除我的数据吗？</div>
+                <div class="faq-answer">
+                    <p>是的！我们提供以下几种方式：</p>
+                    <ul>
+                        <li><strong>应用内删除</strong>: 在"设置"中找到"清除所有数据"功能，一键删除所有与您设备相关的数据</li>
+                        <li><strong>应用卸载</strong>: 卸载应用会自动删除所有本地存储的数据</li>
+                        <li><strong>数据覆盖</strong>: 清除数据时，我们会使用随机数据进行覆盖写入，确保数据不可恢复</li>
+                        <li><strong>联系删除</strong>: 您也可以通过邮件联系我们，要求删除您的数据</li>
+                    </ul>
+                    <p>我们尊重用户对个人数据的完全控制权。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我的建议内容会被用于其他用途吗？</div>
+                <div class="faq-answer">
+                    <p><strong>不会</strong>。我们严格遵守以下原则：</p>
+                    <ul>
+                        <li><strong>非商业用途</strong>: 用户内容不会被用于商业广告或营销</li>
+                        <li><strong>不外售</strong>: 我们不会将用户数据出售或共享给第三方</li>
+                        <li><strong>有限使用</strong>: 我们仅将用户内容用于本应用的正常运营和功能实现</li>
+                        <li><strong>匿名化处理</strong>: 用于数据分析时，所有数据都经过彻底的匿名化处理</li>
+                    </ul>
+                    <p>我们致力于为用户创造一个安全、纯粹的表达空间。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 故障排除 -->
+        <div class="faq-section" id="troubleshooting">
+            <h2>故障排除</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question">应用卡顿或无法加载怎么办？</div>
+                <div class="faq-answer">
+                    <p>如果遇到应用卡顿或无法加载的情况，请尝试以下步骤：</p>
+                    <ol>
+                        <li><strong>检查网络</strong>: 确保您的设备连接到稳定的网络</li>
+                        <li><strong>重启应用</strong>: 完全退出应用后重新启动</li>
+                        <li><strong>更新应用</strong>: 检查是否有新版本可用，并更新到最新版本</li>
+                        <li><strong>清除缓存</strong>: 在手机设置中找到应用管理，清除应用缓存</li>
+                        <li><strong>重新安装</strong>: 如果问题持续，可以尝试卸载后重新安装</li>
+                    </ol>
+                    <p>如果问题仍然存在，请通过邮件联系我们，并提供详细的设备信息和问题描述。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我无法设置昵称怎么办？</div>
+                <div class="faq-answer">
+                    <p>如果您无法设置昵称，请检查以下情况：</p>
+                    <ul>
+                        <li><strong>字符长度</strong>: 昵称必须在2-20个字符之间</li>
+                        <li><strong>重复昵称</strong>: 该昵称可能已被其他用户使用</li>
+                        <li><strong>特殊字符</strong>: 您可能使用了不允许的特殊字符</li>
+                        <li><strong>网络问题</strong>: 确保设备连接到网络</li>
+                        <li><strong>应用状态</strong>: 尝试重启应用</li>
+                    </ul>
+                    <p>如果仍然无法设置，可能是服务器暂时问题，请稍后再试。如果问题持续，请联系我们。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">应用崩溃了怎么办？</div>
+                <div class="faq-answer">
+                    <p>如果应用频繁崩溃，请尝试以下方法：</p>
+                    <ul>
+                        <li><strong>更新系统</strong>: 确保您的手机系统是最新版本</li>
+                        <li><strong>检查存储</strong>: 确保手机有足够的存储空间</li>
+                        <li><strong>其他应用</strong>: 检查是否有其他应用与本应用冲突</li>
+                        <li><strong>重新安装</strong>: 卸载后重新安装最新版本</li>
+                        <li><strong>联系开发者</strong>: 提供崩溃时的具体信息</li>
+                    </ul>
+                    <p>我们非常重视应用的稳定性，会尽快修复任何导致崩溃的问题。</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">我忘记了设置过昵称，现在提示昵称已存在怎么办？</div>
+                <div class="faq-answer">
+                    <p>这可能说明您之前已经设置过昵称。您可以尝试：</p>
+                    <ul>
+                        <li><strong>检查应用</strong>: 退出后重新进入应用，查看是否已有昵称显示</li>
+                        <li><strong>清除数据</strong>: 使用应用内的"清除所有数据"功能重新开始</li>
+                        <li><strong>联系支持</strong>: 提供您的设备信息，我们可能能帮助您恢复访问</li>
+                    </ul>
+                    <p><strong>重要提醒</strong>: 清除数据会删除您在该设备上的所有记录，请谨慎操作。</p>
+                </div>
+            </div>
+            
+            <div class="quick-tips">
+                <h3>快速技巧</h3>
+                <ul>
+                    <li><strong>网络切换</strong>: 如果您在Wi-Fi下有问题，尝试切换到移动数据</li>
+                    <li><strong>屏幕旋转</strong>: 有时切换横屏/竖屏可以解决显示问题</li>
+                    <li><strong>系统重启</strong>: 重启手机可以解决很多临时问题</li>
+                    <li><strong>最新版本</strong>: 确保应用更新到最新版本</li>
+                    <li><strong>内存清理</strong>: 关闭后台不必要应用，释放内存</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="contact-box">
+            <h3>没有找到您的问题？</h3>
+            <p>如果您的问题不在上述列表中，或者需要更详细的帮助，请随时联系我们：</p>
+            <a href="mailto:julian_song@126.com" class="contact-email">julian_song@126.com</a>
+            <p>我们通常会在24小时内回复您的邮件。</p>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 你想App. 保留所有权利。</p>
+            <p>版本 1.0.0 | 最后更新: 2026年3月24日</p>
+            <p>本页面内容会定期更新，建议您收藏以备不时之需。</p>
+        </div>
+    </div>
+    
+    <script>
+        // 分类切换
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const faqSections = document.querySelectorAll('.faq-section');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const category = btn.getAttribute('data-category');
+                
+                // 更新按钮状态
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // 显示对应的FAQ部分
+                faqSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === category) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // 折叠所有问题
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+            });
+        });
+        
+        // FAQ折叠展开
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+        
+        // 搜索功能
+        const searchInput = document.getElementById('faqSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                
+                if (searchTerm.length === 0) {
+                    // 重置显示
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.style.display = 'block';
+                    });
+                    return;
+                }
+                
+                // 在所有部分中搜索
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                    const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                    
+                    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        item.classList.add('active'); // 展开搜索结果
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
